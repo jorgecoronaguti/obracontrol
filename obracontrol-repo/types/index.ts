@@ -43,3 +43,47 @@ export type TimelineEvento = {
   descripcion: string;
   createdAt: string;
 };
+
+export type CategoriaCosto = "Mano de obra" | "Materiales" | "Subcontratos" | "Equipos" | "Gastos generales";
+
+export type CostoReal = {
+  id: string;
+  obraId: string;
+  fecha: string;
+  categoria: CategoriaCosto;
+  proveedor?: string;
+  descripcion: string;
+  monto: number;
+  comprobante?: string;
+};
+
+export type Cobranza = {
+  id: string;
+  obraId: string;
+  fecha: string;
+  monto: number;
+  metodo?: string;
+  estado: EstadoCobranza;
+  nota?: string;
+};
+
+export type Adicional = {
+  id: string;
+  obraId: string;
+  fecha: string;
+  descripcion: string;
+  monto: number;
+  estado: EstadoAdicional;
+};
+
+export type ParteDiario = {
+  id: string;
+  obraId: string;
+  fecha: string;
+  cuadrilla?: string;
+  hh: number;
+  avance?: number;
+  descripcion: string;
+  materiales?: string;
+  observaciones?: string;
+};

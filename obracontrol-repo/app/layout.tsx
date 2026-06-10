@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { StoreProvider } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "ObraControl",
@@ -18,7 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es">
       <body>
-        <div className="min-h-screen md:flex">
+        <StoreProvider>
+          <div className="min-h-screen md:flex">
           <aside className="hidden w-64 border-r border-slate-800 bg-slate-950 p-6 md:block">
             <h1 className="text-2xl font-bold">ObraControl</h1>
             <p className="mt-1 text-sm text-slate-400">MVP constructora pyme</p>
@@ -38,7 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
             ))}
           </nav>
-        </div>
+          </div>
+        </StoreProvider>
       </body>
     </html>
   );

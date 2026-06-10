@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { KpiCard } from "@/components/kpi-card";
 import { MarginBadge, StatusBadge } from "@/components/status-badge";
-import { obras } from "@/lib/mock-data";
+import { useStore } from "@/lib/store";
 import { formatMoney, formatPct, margenEsperado, margenReal, saldoPendiente, semaforoObra } from "@/lib/formulas";
 
 export default function DashboardPage() {
+  const { obras } = useStore();
   const activas = obras.filter((o) => o.estado === "activa");
   const contratado = activas.reduce((a, o) => a + o.montoContratado, 0);
   const facturado = activas.reduce((a, o) => a + o.montoFacturado, 0);
@@ -52,12 +55,12 @@ export default function DashboardPage() {
         <aside className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
           <h3 className="text-xl font-semibold">Alertas</h3>
           <div className="mt-4 space-y-3">
-            {riesgo.map((obra) => (
+            {riesgo.length ? riesgo.map((obra) => (
               <Link key={obra.id} href={`/obras/${obra.id}`} className="block rounded-xl bg-slate-950 p-3 text-sm">
                 <p className="font-medium">{obra.nombre}</p>
                 <p className="text-slate-400">Margen real: {formatPct(margenReal(obra))}</p>
               </Link>
-            ))}
+            )) : <p className="text-sm text-slate-400">Sin alertas de margen.</p>}
           </div>
         </aside>
       </div>
